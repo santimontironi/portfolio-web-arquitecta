@@ -1,9 +1,3 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
-
 # Sobre el proyecto
 
 Este proyecto consiste en un portfolio web de una estudiante de arquitecta Maria Eugenia Agretti. La idea es mostrar secciones una debajo de otra (landing page), como por ej "Inicio", "Sobre mi" y "Contacto". 

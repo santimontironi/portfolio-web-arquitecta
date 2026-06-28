@@ -1,15 +1,13 @@
 import HomeSection from "@/components/sections/HomeSection";
 import AboutMe from "@/components/sections/AboutMe";
+import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
     <main>
-      <div id="inicio">
-        <HomeSection />
-      </div>
-      <div id="sobre-mi">
-        <AboutMe />
-      </div>
+      <HomeSection />
+      <AboutMe />
+      <Contact />
     </main>
   );
 }

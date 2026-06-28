@@ -1,1 +1,1 @@
-@AGENTS.MD
+@/.claude/context.md
