@@ -1,21 +1,45 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "motion/react";
 import ContactMedium from "@/components/ui/ContactMedium";
+import { useForm } from "react-hook-form";
+import { sendContactForm } from "@/services/contact.service";
+import type { ContactFormData } from "@/types";
 import { staggerContainer, fadeUpItem, fadeUp, viewport } from "@/config/motion.config";
 
 const inputClass =
-  "w-full bg-[#1a1a1a] border border-[#f9f9f9]/10 text-[#f9f9f9] text-sm tracking-wide px-4 py-3 placeholder:text-[#f9f9f9]/20 focus:outline-none focus:border-[#E42278]/70 transition-colors duration-300";
+  "w-full bg-[#161616] border border-[#f9f9f9]/10 text-[#f9f9f9] text-sm tracking-wide px-4 py-3 placeholder:text-[#f9f9f9]/25 hover:border-[#f9f9f9]/20 focus:outline-none focus:bg-[#1a1a1a] focus:border-[#E42278]/70 focus:ring-1 focus:ring-[#E42278]/30 focus:shadow-[0_0_25px_-8px_rgba(228,34,120,0.5)] transition-all duration-300";
+
+const errorClass = "text-[#E42278] text-xs font-bold tracking-wide";
 
 
 const Contact = () => {
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const {
+    handleSubmit,
+    reset,
+    register,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormData>();
+
+  const onSubmit = async (data: ContactFormData) => {
+    setStatus("idle");
+    try {
+      await sendContactForm(data);
+      reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section
       id="contacto"
       className="relative w-full bg-[#0f0f0f] overflow-hidden px-6 py-24 md:py-32 xl:py-40 xl:px-15 2xl:px-20"
     >
-
-      <div className="absolute inset-0 bg-blueprint-light pointer-events-none" />
 
       <div className="absolute top-6 left-6 md:top-8 md:left-8 w-8 h-8 md:w-10 md:h-10 border-l border-t border-[#f9f9f9]/10 pointer-events-none" />
       <div className="absolute top-6 right-6 md:top-8 md:right-8 w-8 h-8 md:w-10 md:h-10 border-r border-t border-[#f9f9f9]/10 pointer-events-none" />
@@ -85,8 +109,10 @@ const Contact = () => {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            className="relative flex flex-col gap-5 border border-[#f9f9f9]/10 p-6 md:p-8"
+          <motion.form
+            onSubmit={handleSubmit(onSubmit)}
+            noValidate
+            className="relative flex flex-col gap-5 border border-[#f9f9f9]/10 bg-[#121212]/60 backdrop-blur-sm card-depth p-6 md:p-8"
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -106,13 +132,25 @@ const Contact = () => {
                 <label className="text-[#f9f9f9]/40 text-xs tracking-[0.2em] uppercase">
                   Nombre
                 </label>
-                <input type="text" placeholder="María" className={inputClass} />
+                <input
+                  type="text"
+                  placeholder="María"
+                  className={inputClass}
+                  {...register("name", { required: "El nombre es obligatorio." })}
+                />
+                {errors.name && <p className={errorClass}>{errors.name.message}</p>}
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-[#f9f9f9]/40 text-xs tracking-[0.2em] uppercase">
                   Apellido
                 </label>
-                <input type="text" placeholder="Pérez" className={inputClass} />
+                <input
+                  type="text"
+                  placeholder="Pérez"
+                  className={inputClass}
+                  {...register("lastName", { required: "El apellido es obligatorio." })}
+                />
+                {errors.lastName && <p className={errorClass}>{errors.lastName.message}</p>}
               </div>
             </div>
 
@@ -120,14 +158,32 @@ const Contact = () => {
               <label className="text-[#f9f9f9]/40 text-xs tracking-[0.2em] uppercase">
                 Email
               </label>
-              <input type="email" placeholder="ejemplo@mail.com" className={inputClass} />
+              <input
+                type="email"
+                placeholder="ejemplo@mail.com"
+                className={inputClass}
+                {...register("email", {
+                  required: "El email es obligatorio.",
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: "Ingresá un email válido.",
+                  },
+                })}
+              />
+              {errors.email && <p className={errorClass}>{errors.email.message}</p>}
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label className="text-[#f9f9f9]/40 text-xs tracking-[0.2em] uppercase">
                 Teléfono
               </label>
-              <input type="tel" placeholder="+54 9 11 0000-0000" className={inputClass} />
+              <input
+                type="tel"
+                placeholder="+54 9 11 0000-0000"
+                className={inputClass}
+                {...register("phone", { required: "El teléfono es obligatorio." })}
+              />
+              {errors.phone && <p className={errorClass}>{errors.phone.message}</p>}
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -138,16 +194,31 @@ const Contact = () => {
                 rows={4}
                 placeholder="Contame sobre tu proyecto..."
                 className={`${inputClass} resize-none`}
+                {...register("message", { required: "La consulta es obligatoria." })}
               />
+              {errors.message && <p className={errorClass}>{errors.message.message}</p>}
             </div>
 
             <button
-              type="button"
-              className="group cursor-pointer mt-2 w-full flex items-center justify-center gap-3 bg-[#E42278] text-[#f9f9f9] text-xs tracking-[0.25em] uppercase px-8 py-3.5 hover:bg-transparent border border-[#E42278] hover:text-[#E42278] transition-all duration-300"
+              type="submit"
+              disabled={isSubmitting}
+              className="group cursor-pointer mt-2 w-full flex items-center justify-center gap-3 bg-[#E42278] text-[#f9f9f9] text-xs tracking-[0.25em] uppercase px-8 py-3.5 hover:bg-transparent border border-[#E42278] hover:text-[#E42278] hover:shadow-[0_14px_40px_-12px_rgba(228,34,120,0.6)] hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#E42278] disabled:hover:text-[#f9f9f9] disabled:hover:translate-y-0 disabled:hover:shadow-none"
             >
-              Enviar mensaje
+              {isSubmitting ? "Enviando..." : "Enviar mensaje"}
+              <i className="bi bi-send text-sm transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
             </button>
-          </motion.div>
+
+            {status === "success" && (
+              <p className="text-emerald-400 text-xs tracking-wide text-center">
+                ¡Mensaje enviado! Te responderé a la brevedad.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="text-red-400 text-xs tracking-wide text-center">
+                Hubo un problema al enviar. Intentá de nuevo más tarde.
+              </p>
+            )}
+          </motion.form>
         </div>
       </div>
     </section>

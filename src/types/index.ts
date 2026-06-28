@@ -9,3 +9,11 @@ export type ContactMediumProp = {
     value: string;
     href: string;
 }
+
+export type ContactFormData = {
+    name: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    message: string;
+}

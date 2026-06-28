@@ -16,7 +16,7 @@ const particlesOptions: ISourceOptions = {
   background: { color: { value: "transparent" } },
   fpsLimit: 60,
   particles: {
-    number: { value: 100, density: { enable: true, width: 1920, height: 1080 } },
+    number: { value: 120, density: { enable: true, width: 1920, height: 1080 } },
     color: { value: "#f9f9f9" },
     links: { enable: false, color: "#ffffff", opacity: 0.5, distance: 140, width: 1 },
     opacity: {
@@ -49,8 +49,6 @@ const HomeSection = () => {
   return (
     <section id="inicio" className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#E42278]">
 
-      <div className="absolute inset-0 bg-blueprint pointer-events-none" />
-
       <ParticlesProvider init={initParticles}>
         <Particles id="hero-particles" options={particlesOptions} className="absolute inset-0" />
       </ParticlesProvider>
@@ -62,6 +60,8 @@ const HomeSection = () => {
 
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-linear-to-t from-[#c91e6a]/30 to-transparent pointer-events-none" />
 
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(15,15,15,0.28)_100%)]" />
+
       <motion.div
         className="relative z-10 text-center px-6 py-24 md:py-32 xl:py-40 max-w-6xl mx-auto"
         variants={staggerContainer}
@@ -69,10 +69,10 @@ const HomeSection = () => {
         whileInView="visible"
         viewport={viewport}
       >
-        <motion.p variants={fadeUpItem} className="text-[#f9f9f9] text-xs md:text-sm tracking-[0.5em] uppercase mb-4 md:mb-6">
+        <motion.p variants={fadeUpItem} className="text-[#f9f9f9]/90 text-xs md:text-sm tracking-[0.5em] uppercase mb-4 md:mb-6">
           Estudiante de Arquitectura
         </motion.p>
-        <motion.h1 variants={fadeUpItem} className="text-[#f9f9f9] text-5xl md:text-7xl xl:text-8xl 2xl:text-9xl leading-tight mb-6 md:mb-8 titleHomeSection">
+        <motion.h1 variants={fadeUpItem} className="text-[#f9f9f9] text-5xl md:text-7xl xl:text-8xl 2xl:text-9xl leading-tight mb-6 md:mb-8 titleHomeSection [text-shadow:0_4px_30px_rgba(15,15,15,0.25)]">
           María Eugenia Agretti
         </motion.h1>
         <motion.div variants={fadeUpItem} className="flex items-center justify-center gap-3 mb-6 md:mb-8">
@@ -88,7 +88,7 @@ const HomeSection = () => {
             variants={drawLine}
           />
         </motion.div>
-        <motion.p variants={fadeUpItem} className="text-[#f9f9f9]/75 text-sm md:text-base xl:text-lg max-w-xs md:max-w-sm mx-auto mb-10 md:mb-14 leading-relaxed tracking-wide min-h-7">
+        <motion.div variants={fadeUpItem} className="text-[#f9f9f9]/75 text-sm md:text-base xl:text-lg max-w-xs md:max-w-xl mx-auto mb-10 md:mb-14 leading-relaxed tracking-wide min-h-7">
           <Typewriter
             options={{
               strings: [
@@ -103,11 +103,11 @@ const HomeSection = () => {
               deleteSpeed: 30,
             }}
           />
-        </motion.p>
+        </motion.div>
         <motion.a
           variants={fadeUpItem}
           href="#sobre-mi"
-          className="group inline-flex items-center gap-3 border border-[#f9f9f9]/70 text-[#f9f9f9] text-xs md:text-sm tracking-[0.25em] uppercase px-8 md:px-10 py-3 md:py-4 hover:bg-[#f9f9f9] hover:text-[#E42278] hover:border-[#f9f9f9] transition-all duration-300"
+          className="group inline-flex items-center gap-3 border border-[#f9f9f9]/70 text-[#f9f9f9] text-xs md:text-sm tracking-[0.25em] uppercase px-8 md:px-10 py-3 md:py-4 backdrop-blur-[2px] shadow-[0_10px_30px_-12px_rgba(15,15,15,0.5)] hover:bg-[#f9f9f9] hover:text-[#E42278] hover:border-[#f9f9f9] hover:shadow-[0_14px_40px_-12px_rgba(249,249,249,0.45)] hover:-translate-y-0.5 transition-all duration-300"
         >
           Conocé mi trabajo
           <i className="bi bi-arrow-down-right text-sm md:text-base transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />

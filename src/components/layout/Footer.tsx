@@ -18,8 +18,6 @@ const socialLinks = [
 const Footer = () => {
   return (
     <footer className="relative w-full bg-[#E42278] overflow-hidden px-6 py-10 md:py-12 xl:px-15 2xl:px-20">
-      <div className="absolute inset-0 bg-blueprint pointer-events-none" />
-
       <div className="absolute top-6 left-6 md:top-8 md:left-8 w-8 h-8 border-l border-t border-[#f9f9f9]/20 pointer-events-none" />
       <div className="absolute top-6 right-6 md:top-8 md:right-8 w-8 h-8 border-r border-t border-[#f9f9f9]/20 pointer-events-none" />
       <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8 w-8 h-8 border-l border-b border-[#f9f9f9]/20 pointer-events-none" />
@@ -36,14 +34,14 @@ const Footer = () => {
         <div className="flex flex-col gap-5 md:gap-6 pb-6 md:pb-8 border-b border-[#f9f9f9]/20">
     
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <motion.span variants={fadeUpItem} className="titleHomeSection text-[#f9f9f9] text-4xl md:text-6xl xl:text-7xl leading-none">
+            <motion.span variants={fadeUpItem} className="titleHomeSection text-[#f9f9f9] text-4xl md:text-6xl xl:text-7xl leading-none [text-shadow:0_4px_30px_rgba(15,15,15,0.2)]">
               Hagamos algo juntos
             </motion.span>
 
             <motion.a
               variants={fadeUpItem}
               href="#contacto"
-              className="group inline-flex items-center gap-3 border border-[#f9f9f9]/70 text-[#f9f9f9] text-xs md:text-sm tracking-[0.25em] uppercase px-8 py-3.5 hover:bg-[#f9f9f9] hover:text-[#E42278] hover:border-[#f9f9f9] transition-all duration-300 shrink-0 self-start md:self-auto"
+              className="group inline-flex items-center gap-3 border border-[#f9f9f9]/70 text-[#f9f9f9] text-xs md:text-sm tracking-[0.25em] uppercase px-8 py-3.5 hover:bg-[#f9f9f9] hover:text-[#E42278] hover:border-[#f9f9f9] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-12px_rgba(15,15,15,0.5)] transition-all duration-300 shrink-0 self-start md:self-auto"
             >
               Escribime
               <i className="bi bi-arrow-up-right text-sm md:text-base transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
@@ -64,9 +62,12 @@ const Footer = () => {
                 <li key={href}>
                   <a
                     href={href}
-                    className="group flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-white hover:text-[#f9f9f9] transition-colors duration-300"
+                    className="group flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#f9f9f9]/90 hover:text-[#f9f9f9] transition-colors duration-300"
                   >
-                    {label}
+                    <span className="relative pb-1">
+                      {label}
+                      <span className="absolute bottom-0 left-0 w-0 h-px bg-[#f9f9f9] transition-all duration-300 group-hover:w-full" />
+                    </span>
                   </a>
                 </li>
               ))}
@@ -81,7 +82,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex items-center justify-center w-10 h-10 rounded-full border border-[#f9f9f9]/30 text-[#f9f9f9] hover:bg-[#f9f9f9] hover:text-[#E42278] hover:border-[#f9f9f9] transition-all duration-300"
+                  className="flex items-center justify-center w-10 h-10 rounded-full border border-[#f9f9f9]/30 text-[#f9f9f9] hover:bg-[#f9f9f9] hover:text-[#E42278] hover:border-[#f9f9f9] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_rgba(15,15,15,0.5)] transition-all duration-300"
                 >
                   <i className={`bi ${icon}`} />
                 </a>

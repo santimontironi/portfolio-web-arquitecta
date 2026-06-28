@@ -25,12 +25,18 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 w-full z-50">
       <nav
-        className={`w-full px-6 py-4 md:py-5 xl:py-6 xl:px-15 2xl:px-20 flex items-center justify-between border-b transition-all duration-500 ${
+        className={`relative w-full px-6 py-4 md:py-5 xl:py-6 xl:px-15 2xl:px-20 flex items-center justify-between border-b transition-all duration-500 ${
           scrolled
-            ? "bg-[#0f0f0f]/85 backdrop-blur-md border-[#f9f9f9]/10"
+            ? "bg-[#0f0f0f]/85 backdrop-blur-md border-[#f9f9f9]/10 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.7)]"
             : "bg-[#0f0f0f] border-[#f9f9f9]/5"
         }`}
       >
+        {/* Línea de acento magenta que aparece al hacer scroll. */}
+        <span
+          className={`absolute bottom-0 left-0 h-px bg-linear-to-r from-transparent via-[#E42278]/70 to-transparent transition-all duration-700 ${
+            scrolled ? "w-full opacity-100" : "w-0 opacity-0"
+          }`}
+        />
         <a href="#inicio" className="group flex items-center gap-3">
           <span className="relative hidden sm:flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-full border border-[#f9f9f9]/15 group-hover:border-[#E42278]/50 transition-colors duration-300">
             <span className="absolute w-full h-px bg-[#f9f9f9]/10" />
@@ -46,7 +52,7 @@ const Navbar = () => {
             <span className="text-sm md:text-base tracking-[0.3em] uppercase font-semibold text-[#f9f9f9] group-hover:text-[#E42278] transition-colors duration-300">
               M. E. Agretti
             </span>
-            <span className="text-[9px] tracking-[0.45em] uppercase text-[#f9f9f9]/30">
+            <span className="text-[9px] tracking-[0.45em] uppercase text-[#f9f9f9]/40 group-hover:text-[#f9f9f9]/60 transition-colors duration-300">
               Arquitectura
             </span>
           </span>

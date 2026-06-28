@@ -3,11 +3,23 @@
 
 html {
   scroll-behavior: smooth;
+  /* Compensa la navbar fija al saltar a una sección con el scroll. */
+  scroll-padding-top: 6rem;
 }
 
 body {
   font-family: var(--font-montserrat), sans-serif;
   background-color: #0f0f0f;
+  color: #f9f9f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selección de texto coherente con la paleta. */
+::selection {
+  background-color: #e42278;
+  color: #f9f9f9;
 }
 
 .titleHomeSection {
@@ -16,3 +28,29 @@ body {
   font-style: normal;
 }
 
+/* ============================================================
+   Utilidades de refinamiento visual
+   ============================================================ */
+
+/* Glow discreto en magenta para acentos. */
+.glow-magenta {
+  box-shadow: 0 0 0 1px rgba(228, 34, 120, 0.25), 0 8px 30px -8px rgba(228, 34, 120, 0.45);
+}
+
+/* Sombra suave para tarjetas sobre fondo oscuro. */
+.card-depth {
+  box-shadow: 0 1px 0 0 rgba(249, 249, 249, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* Foco accesible y consistente en toda la página. */
+:focus-visible {
+  outline: 2px solid rgba(228, 34, 120, 0.7);
+  outline-offset: 2px;
+}
+
+/* Respeta a quienes prefieren menos movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
